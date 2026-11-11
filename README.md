@@ -14,6 +14,13 @@ Live: https://laserpirate.github.io/posthuman/
 - One URL, several laptops: add `?i=<name>` (for example `?i=left`, `?i=right`). Each name keeps its own
   playlists and settings in that browser.
 - Output on a projector: in the Live tab, Open output window (`?i=<name>&out=1`), move it to the projector, press F there.
+- sonar bus (`?sonar=1`, off without it): listens on BroadcastChannel `sonar-bus` (sonar open in another tab of
+  `laserpirate.github.io`, or any same-origin page) through `vendor/sonar-in/sonar-in.js`. Sketch code gets
+  `sonar.level`, `.low`, `.mid`, `.high`, `.pulse`, `.peak` (0 to 1, smoothed, 0 when sonar stops), `.beat`, `.bar`,
+  `.bpm`, `.note` (last MIDI note), `.freq`, `.live`. They are numbers, so wrap them for Hydra:
+  `osc(10).modulate(noise(3), () => sonar.level).out()`. Live tab, Audio, Source `sonar bus`: A.full = level,
+  A.low, A.mid, A.high = sonar's bands, A.custom = pulse, so zoom, flash and knob audio links follow sonar.
+  The output window opens with `&sonar=1` too. Test: `node tools/e2e-sonar.mjs`.
 
 Keys: Space play/pause, → next, ← previous, F full screen, H menu, C code, B blackout, R random, T tap tempo,
 G hold, X ban current, Esc leave full screen, ? key card.
@@ -31,6 +38,7 @@ serve.mjs                      offline static server
 tools/                         build-data, preflight (+ harness.html), e2e, soak (Playwright)
 kodama.js kodama-rig.js        Kodama mode: the pack (local folder or public copy) and the harness inside each scene iframe
 vendor/three.r128.min.js       three.js r128 (MIT), vendored for the kodama scenes
+vendor/sonar-in/               sonar-in.js, the sonar bus receiver, copied from laserpirate/sonar (VERSION.txt)
 data/kodama-controls.json      per scene: turntable variable and rate, the scene's own buttons (generated)
 kodamas/                       the public kodama pack (index.json, scene files, manifest, thumbs/)
 local/kodamas/                 the plain kodama pack (gitignored; never committed)

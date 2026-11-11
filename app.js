@@ -41,6 +41,8 @@
   // ?out=1: an output-only window driven by the controller window of the same instance. It reads the
   // instance's saved state but never writes it.
   const OUT = params.get('out') === '1';
+  // ?sonar=1: the sonar bus as an audio source and window.sonar for sketch code (see the audio section)
+  const SONAR = params.get('sonar') === '1';
   const KEY = k => 'phvj:' + INST + ':' + k;
   function load(k, fb) {
     try { const v = localStorage.getItem(KEY(k)); return v ? JSON.parse(v) : fb; } catch (e) { return fb; }
@@ -1050,7 +1052,7 @@
     document.addEventListener('dblclick', toggleFull);
   }
   $('#out-open').addEventListener('click', () => {
-    const w = window.open(location.pathname + '?i=' + encodeURIComponent(INST) + '&out=1', 'phvj-out-' + INST, 'popup,width=960,height=560');
+    const w = window.open(location.pathname + '?i=' + encodeURIComponent(INST) + '&out=1' + (SONAR ? '&sonar=1' : ''), 'phvj-out-' + INST, 'popup,width=960,height=560');
     if (!w) log('The browser blocked the output window. Allow pop-ups for this page.', true);
   });
   $('#out-prev').addEventListener('change', e => { S.outPreview = e.target.checked; saveSettings(); });
@@ -1106,6 +1108,26 @@
   const A = window.A = { full: 0, low: 0, mid: 0, high: 0, custom: 0 };
   const AU = { ctx: null, stream: null, src: null, bands: {}, buf: null, devId: '', label: '', lost: null };
   const SHOW_INPUT = /scarlett|focusrite/i; // the show interface wins over any remembered choice
+
+  // ?sonar=1 only: the sonar bus (BroadcastChannel "sonar-bus") through vendor/sonar-in/sonar-in.js, which is
+  // imported only with the flag. window.sonar holds numbers read live from the receiver (getters, not
+  // functions): level, low, mid, high, pulse, peak (0..1, smoothed; 0 when sonar stops), beat and bar
+  // (counts), bpm, note (last MIDI note), freq, live, counts (messages received per type). Hydra calls a function argument every frame, so wrap:
+  //   osc(10).modulate(noise(3), () => sonar.level)
+  // Audio source "sonar bus" fills A from it (full = level, low, mid, high = sonar's bands, custom = pulse),
+  // so zoom, flash and knob audio links follow sonar. Without the flag none of this exists.
+  const SN = { rx: null, src: 'input' };
+  if (SONAR) {
+    const g = {};
+    for (const k of ['level', 'low', 'mid', 'high', 'pulse', 'peak', 'beat', 'bar', 'bpm', 'note', 'freq']) {
+      Object.defineProperty(g, k, { enumerable: true, get: () => (SN.rx ? Number(SN.rx[k]) || 0 : 0) });
+    }
+    Object.defineProperty(g, 'live', { enumerable: true, get: () => !!(SN.rx && SN.rx.live) });
+    Object.defineProperty(g, 'counts', { enumerable: true, get: () => ({ ...(SN.rx ? SN.rx.counts : {}) }) });
+    window.sonar = Object.freeze(g);
+    import('./vendor/sonar-in/sonar-in.js').then(m => { SN.rx = m.sonarIn; }).catch(e => log('sonar-in did not load: ' + (e.message || e), true));
+    if (!OUT && load('sonarsrc', 'input') === 'sonar') SN.src = 'sonar';
+  }
   const decksEl = $('#decks');
   function applyFx(levels, fx = S.au) {
     for (const b of BANDS) A[b] = clamp(levels && levels[b], 0, 1, 0);
@@ -1231,6 +1253,7 @@
   }
   // per band: RMS x sensitivity, gated by the threshold, attack at once, release by the smoothing
   function audioFrame() {
+    if (SN.src === 'sonar') { sonarFrame(); return; }
     if (!AU.ctx) return;
     const lv = {};
     for (const b of BANDS) {
@@ -1243,6 +1266,13 @@
       x.v = Math.max(gated, x.v * p.smooth);
       lv[b] = x.v;
     }
+    applyFx(lv);
+    if (outLive()) post({ t: 'fx', A: lv, fx: fxSettings() });
+  }
+  // source "sonar bus" (?sonar=1): sonar-in already smooths and rests, so its values pass straight through
+  function sonarFrame() {
+    const r = SN.rx, v = k => (r ? clamp(r[k], 0, 1, 0) : 0);
+    const lv = { full: v('level'), low: v('low'), mid: v('mid'), high: v('high'), custom: v('pulse') };
     applyFx(lv);
     if (outLive()) post({ t: 'fx', A: lv, fx: fxSettings() });
   }
@@ -1262,6 +1292,21 @@
     h('label', {}, 'Threshold', slider(0, 0.9, 0.01, S.au.bands[b].thr, v => { S.au.bands[b].thr = v; })))));
   for (const sel of [$('#au-zsrc'), $('#au-fsrc')]) sel.replaceChildren(h('option', { value: 'off', text: 'Off' }), ...BANDS.map(b => h('option', { value: b, text: BAND_LABEL[b] })));
 
+  if (SONAR && !OUT) {
+    const sel = h('select', { id: 'au-source', title: 'Audio source' },
+      h('option', { value: 'input', text: 'Input' }), h('option', { value: 'sonar', text: 'sonar bus' }));
+    sel.value = SN.src;
+    const live = h('span', { id: 'au-sonar', class: 'dim', text: 'sonar: rest' });
+    $('#au-status').parentNode.after(h('div', { class: 'row' }, h('span', { class: 'lbl', text: 'Source' }), sel, live));
+    sel.addEventListener('change', () => {
+      SN.src = sel.value === 'sonar' ? 'sonar' : 'input';
+      save('sonarsrc', SN.src);
+      if (SN.src === 'input' && !AU.ctx) { for (const k in A) A[k] = 0; applyFx(null); post({ t: 'fx', A: { ...A }, fx: fxSettings() }); }
+      log('Audio source: ' + (SN.src === 'sonar' ? 'sonar bus' : 'input'));
+      sel.blur();
+    });
+    setInterval(() => { live.textContent = 'sonar: ' + (SN.rx && SN.rx.live ? 'live' : 'rest'); }, 500);
+  }
   $('#au-on').addEventListener('change', e => { S.au.on = e.target.checked; saveSettings(); if (S.au.on) audioStart(); else { audioStop(); AU.lost = null; auStatus(); log('Audio off'); } });
   $('#au-dev').addEventListener('change', e => { S.au.dev = e.target.value; saveSettings(); if (S.au.on) audioStart(); e.target.blur(); });
   $('#au-zsrc').addEventListener('change', e => { S.au.zoomSrc = e.target.value; saveSettings(); e.target.blur(); });

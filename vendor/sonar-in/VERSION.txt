@@ -1,0 +1,4 @@
+sonar-in.js: receiver for the sonar bus (BroadcastChannel "sonar-bus").
+Source: github.com/laserpirate/sonar, docs/js/sonar-in.js at commit dbddf6b (2026-11-11), git blob ba41de1fd8c22a6417799bae00a3345ea11145c1.
+Copied byte for byte, not edited. Its header says it stands alone, has no imports and can be copied into any repo; bus.js in the same commit says a copy lives under the host repo's own terms.
+Loaded only with ?sonar=1 (dynamic import in app.js). Update: copy the new file over this one and change the commit and blob above.
