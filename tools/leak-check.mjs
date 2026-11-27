@@ -1,5 +1,5 @@
 // Leak check before a push: the old kodama pack password must not be in anything git would publish.
-// The kodama pack itself is public now (Marko's call, 24 Oct: no password on the live sites), so scene
+// The kodama pack itself is public now (the owner's call, 24 Oct: no password on the live sites), so scene
 // code in kodamas/ is expected. Scans every tracked file (git ls-files, i.e. what Pages serves) for the
 // password from local/kodama-pass.txt, and checks that no local/ file or pass file is tracked.
 //   node tools/leak-check.mjs        exit 0 = clean

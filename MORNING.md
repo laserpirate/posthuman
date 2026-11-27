@@ -64,7 +64,7 @@
 - **Performance:** default Med 1280×720 at 30 fps, DPR capped at 1, Low/Med/High selector, auto-drop after 5 s under 24 fps, fps in the controller only.
 - **Multi-instance:** `?i=left`, `?i=right` keep separate playlists/settings; the name shows in the menu bar.
 - **Offline:** `node serve.mjs`. hydra-synth and the fonts are vendored; nothing loads from a CDN.
-- **Credits view** and `LICENSE` (app © 2026 Marko Manriquez, all rights reserved; sketches CC BY-NC-SA 4.0; hydra-synth AGPL-3.0).
+- **Credits view** and `LICENSE` (app © 2026 laserpirate, all rights reserved; sketches CC BY-NC-SA 4.0; hydra-synth AGPL-3.0).
 
 ## v0.2.0 (handoff-3)
 

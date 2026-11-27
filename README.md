@@ -2,7 +2,7 @@
 
 A small, offline-capable VJ app for the 58 sketches of the Hydra gallery: gallery, playlists, autoplay with
 crossfades, full-screen output, blackout. Built for Post Human at the GSD. A second mode, Kodamas, plays
-Marko's kodama scenes (three.js point clouds) with the same playlists and autoplay; the scenes are not public
+the owner's kodama scenes (three.js point clouds) with the same playlists and autoplay; the scenes are not public
 (a local folder on the show laptops, or the public copy in kodamas/ on Pages, no password).
 
 Live: https://laserpirate.github.io/posthuman/
@@ -61,6 +61,6 @@ node tools/e2e-kodama.mjs           # Kodama e2e; node tools/soak.mjs 15 --kodam
 
 ## License
 
-App code © 2026 Marko Manriquez, all rights reserved. Sketches CC BY-NC-SA 4.0 by their authors.
-hydra-synth AGPL-3.0. Fonts OFL 1.1. three.js MIT. Kodama scenes © Marko Manriquez, all rights reserved,
+App code © 2026 laserpirate, all rights reserved. Sketches CC BY-NC-SA 4.0 by their authors.
+hydra-synth AGPL-3.0. Fonts OFL 1.1. three.js MIT. Kodama scenes © laserpirate, all rights reserved,
 not licensed for reuse in any form. See `LICENSE`.

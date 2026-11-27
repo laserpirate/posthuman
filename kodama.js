@@ -1,8 +1,8 @@
 // kodama.js: the kodama pack and the kodama decks for POST/HUMAN · VJ.
-// © 2026 Marko Manriquez. All rights reserved. Kodama scenes are Marko's original work, all rights reserved.
+// © 2026 laserpirate. All rights reserved. Kodama scenes are the owner's original work, all rights reserved.
 //
 // The pack is plain, with no password: local/kodamas/ (gitignored; served by `node serve.mjs` on the
-// show laptops) or kodamas/, the public copy GitHub Pages carries (Marko's call, 24 Oct: no password
+// show laptops) or kodamas/, the public copy GitHub Pages carries (the owner's call, 24 Oct: no password
 // on the live sites). Every scene file is read into memory when the pack opens, so loading a scene
 // onto a deck never waits on the network.
 //

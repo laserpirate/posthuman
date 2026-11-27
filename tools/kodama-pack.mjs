@@ -1,6 +1,6 @@
-// Builds the public kodama pack that GitHub Pages carries, unencrypted (Marko's call, 24 Oct: no
+// Builds the public kodama pack that GitHub Pages carries, unencrypted (the owner's call, 24 Oct: no
 // password on the live sites): kodamas/index.json, the scene files, the manifest and the thumbs,
-// copied byte for byte from the plain pack in local/kodamas/. Scenes stay © Marko Manriquez, all
+// copied byte for byte from the plain pack in local/kodamas/. Scenes stay © laserpirate, all
 // rights reserved. local/kodama-pass.txt is no longer used; it is never copied or committed.
 //   node tools/kodama-pack.mjs
 import fs from 'node:fs';
