@@ -9,6 +9,6 @@ p.on('pageerror', e => errs.push('pageerror: ' + e.message));
 await p.goto(url);
 await p.waitForTimeout(4000);
 console.log(JSON.stringify(await p.evaluate(() => { const s = PHVJ.state; return { gpu: document.querySelector('#gpu').textContent, cur: s.cur, fps: s.fps, hydras: s.hydras, ticks: s.ticks, op: s.opacity, errors: s.errors, log: [...document.querySelectorAll('#log li')].map(l => l.textContent) }; }), null, 1));
-await p.screenshot({ path: process.env.SHOT || 'C:/Users/the owner/AppData/Local/Temp/claude/Z---F26-Fall-2026-9-post-human/06e7b7c4-f002-4bad-a04a-33d2552ed8f2/scratchpad/smoke.png' });
+await p.screenshot({ path: process.env.SHOT || 'smoke.png' });
 console.log(errs.join('\n'));
 await b.close();
