@@ -1,5 +1,5 @@
 // kodama-rig.js: runs first inside every kodama scene iframe (same origin as the VJ app).
-// © 2026 Marko Manriquez. All rights reserved.
+// © 2026 laserpirate. All rights reserved.
 //
 // The scene files are never edited. This harness, injected ahead of the scene's own scripts:
 //  - hides every element that is not a canvas (titles, legends, buttons, hints, footers), by

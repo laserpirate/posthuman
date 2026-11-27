@@ -21,7 +21,7 @@ One page for running POST/HUMAN · VJ at the show. URL: https://laserpirate.gith
 - Plug it back in. The app reconnects by itself within a few seconds; nothing to click.
 - If it doesn't, untick and tick Audio reactive, or pick the device in the list.
 
-## Kodama mode (Marko's kodama scenes)
+## Kodama mode (the owner's kodama scenes)
 
 **Hydras | Kodamas** in the menu bar switches what plays; it fades through black. Each mode keeps its own playlists, stars, bans and position.
 
@@ -42,7 +42,7 @@ Scene tab (Kodama mode):
 
 ## MIDI controller: Korg nanoKONTROL (the /next/ preview only)
 
-MIDI is in the preview at https://laserpirate.github.io/posthuman/next/?i=<name> (the root `/` has no MIDI until Marko promotes it).
+MIDI is in the preview at https://laserpirate.github.io/posthuman/next/?i=<name> (the root `/` has no MIDI until the owner promotes it).
 
 1. **Plug the nanoKONTROL in by USB before opening Chrome.**
 2. **Chrome only.** Safari has no Web MIDI (the MIDI tab says so; everything else still works).

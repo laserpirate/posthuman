@@ -1,6 +1,6 @@
 // POST/HUMAN · VJ: gallery, playlists and autoplay for Hydra gallery sketches, and a Kodama mode for
-// Marko's kodama scenes (kodama.js, kodama-rig.js).
-// © 2026 Marko Manriquez. All rights reserved. Sketches CC BY-NC-SA 4.0 by their authors; hydra-synth AGPL-3.0.
+// the owner's kodama scenes (kodama.js, kodama-rig.js).
+// © 2026 laserpirate. All rights reserved. Sketches CC BY-NC-SA 4.0 by their authors; hydra-synth AGPL-3.0.
 //
 // Provenance: the hydra runner (with(h) eval, autoLoop:false, one rAF loop, hush + time reset before
 // each eval), the quality levels and the fps guard are copied from posthuman3026/build/src/app.js
@@ -1579,7 +1579,7 @@
     window.open('https://hydra.ojack.xyz/?code=' + encodeURIComponent(btoa(encodeURIComponent(edText.value))), '_blank', 'noopener');
   });
 
-  // ---- Kodama mode: Marko's kodama scenes on two iframe decks ----------------------------------------
+  // ---- Kodama mode: the owner's kodama scenes on two iframe decks ----------------------------------------
   // One mode plays at a time. Each mode keeps its own pool, playlists, stars, bans, position and
   // failures; switching swaps them and fades through black. A kodama scene plays in a same-origin
   // iframe driven by kodama-rig.js: this loop steps it, so the fps cap, the resting preview, the
@@ -1668,12 +1668,12 @@
   }
   function buildKodamaCtx(P) {
     const pool = P.scenes.map(s => ({
-      id: s.id, title: s.title, author: 'Marko Manriquez', license: 'all rights reserved', code: '',
+      id: s.id, title: s.title, author: 'laserpirate', license: 'all rights reserved', code: '',
       thumb: P.thumbs.get(s.id) || '', quarantine: s.quarantine || '', draft: !!s.draft, kodama: true, scene: s,
     }));
     const ksk = new Map(pool.map(s => [s.id, s]));
     const kload = (k, fb) => load('k:' + k, fb);
-    // drafts stay out of the default playlist until Marko approves them
+    // drafts stay out of the default playlist until the owner approves them
     const first = { active: 'Kodamas', lists: { Kodamas: pool.filter(s => !s.quarantine && !s.draft).map(s => ({ id: s.id, dur: S.kDur })) } };
     CTX.kodama = {
       SK: ksk, POOL: pool,
@@ -1683,7 +1683,7 @@
       PLAY: cleanPlay(kload('play', {}), ksk),
       failed: new Set(),
     };
-    // scenes Marko approved after this instance made its Kodamas playlist join it once (never again
+    // scenes the owner approved after this instance made its Kodamas playlist join it once (never again
     // if removed by hand later)
     const L = CTX.kodama.LISTS, had = new Set(kload('approved', []) || []), add = [];
     for (const id of APPROVED) {
