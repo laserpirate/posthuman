@@ -21,7 +21,7 @@ One page for running POST/HUMAN · VJ at the show. URL: https://laserpirate.gith
 - Plug it back in. The app reconnects by itself within a few seconds; nothing to click.
 - If it doesn't, untick and tick Audio reactive, or pick the device in the list.
 
-## Kodama mode (Marko's kodama scenes)
+## Kodama mode (the owner's kodama scenes)
 
 **Hydras | Kodamas** in the menu bar switches what plays; it fades through black. Each mode keeps its own playlists, stars, bans and position.
 

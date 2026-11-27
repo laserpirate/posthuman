@@ -16,7 +16,7 @@ const WANT = [
   ...Array.from({ length: 25 }, (_, i) => 'kv' + String(i + 1).padStart(2, '0')).filter(k => k !== 'kv22'),
   'pk26', 'pk27', 'pk28', 'pk29', 'pk30', 'pk31', 'pk32', 'pk33', 'pk34', 'pk35', 'pk36', 'pk37',
 ];
-// new scenes, plain working titles (Marko names them later). pk26-pk29 approved by Marko
+// new scenes, plain working titles (the owner names them later). pk26-pk29 approved by the owner
 // (handoff-6), pk30-pk36 approved show day (handoff-12); all in the default playlist.
 const NEW = {
   pk26: { file: 'phylla-kodama-topo-26-airfield.html', title: 'airfield', series: 'phylla-kodama-topo' },
@@ -72,5 +72,5 @@ for (const id of WANT) {
   });
 }
 fs.copyFileSync(path.join(LIB, 'phylla-kodama-manifest.js'), path.join(OUT, 'phylla-kodama-manifest.js'));
-fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ format: 'posthuman-kodama-pack', version: 1, author: 'Marko Manriquez', scenes }, null, 1));
+fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ format: 'posthuman-kodama-pack', version: 1, author: 'laserpirate', scenes }, null, 1));
 console.log(scenes.length + ' scenes in local/kodamas/' + (missing.length ? '; missing: ' + missing.join(', ') : ''));

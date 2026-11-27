@@ -11,7 +11,7 @@
   const $ = s => document.querySelector(s);
   const KEY = 'phvj:' + P.inst + ':midi';
   const PRESETS = { auto: 'Auto (by device name)', nanokontrol: 'nanoKONTROL (scene 1)', nanokontrol2: 'nanoKONTROL2 (factory CC mode)', generic: 'Generic' };
-  // Auto: nanoKONTROL2 when the port says so, else the original nanoKONTROL (Marko's controller)
+  // Auto: nanoKONTROL2 when the port says so, else the original nanoKONTROL (the owner's controller)
   const autoPreset = () => (M.inputs.some(i => /nanokontrol\s*2/i.test(i.name)) ? 'nanokontrol2' : 'nanokontrol');
   // UI controls that MIDI Learn can target by clicking them
   const TARGETS = {
