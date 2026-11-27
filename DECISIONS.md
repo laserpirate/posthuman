@@ -4,7 +4,7 @@ One line per judgment call. Newest at the bottom.
 
 - Preflight answers (2026-10-22): repo `laserpirate/posthuman` public; 30 s default duration; crossfade 2 s; all 58 in pool, 7 favorites starred and as the starting playlist; no credits or title cards in full screen.
 - Read "2 30 x" as 30 seconds.
-- `Z:\_F26_Fall-2026\9_post-human\posthuman\` already holds the post-human26 gated site (remote post-human26), so the app lives in `posthuman-vj\`.
+- `posthuman\` already holds the post-human26 gated site (remote post-human26), so the app lives in `posthuman-vj\`.
 - Credits line shows only in windowed mode; it is never drawn in full screen or in Clean output (projector), per preflight answer 5. The Credits toggle controls the windowed line.
 - Site served from the repo root on Pages (`main` `/`), with `.nojekyll`; build tools live in `tools/` and are public but harmless.
 - Font: Chakra Petch 500/600 (UI) and Martian Mono 400 (code overlay, readouts), bundled woff2 from @fontsource, OFL.
